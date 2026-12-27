@@ -1,5 +1,9 @@
 # PrésenceQR : ENSA Safi
 
+[![Aperçu animé de la vidéo PrésenceQR](VIDEO_PRESENCE_QR_PREVIEW.gif)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
+
+> Aperçu animé automatique — cliquez pour ouvrir la vidéo complète en HD avec audio (**[VIDEO_PRESENCE_QR.mp4](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)**) ou [télécharger directement](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4).
+
 ## Rôle du projet
 Application web locale pour faire l’appel par **QR code** sur le réseau de l’école, sans Internet (Vue.js 3 + Vite + PocketBase).
 
@@ -7,12 +11,6 @@ Application web locale pour faire l’appel par **QR code** sur le réseau de l�
 - **Enseignant** : crée et pilote ses séances, projette le QR code, suit les présences en direct, traite les justificatifs et consulte le tableau de bord ainsi que les alertes d’assiduité (modèle IA local).
 - **Administrateur** : gère les utilisateurs (enseignants avec leurs modules/groupes, étudiants, onglet **Appareils**), l’import CSV avec prévisualisation, le référentiel (filières, groupes, modules) et le journal d’audit.
 - **Module IA** : modèle léger entraîné localement signalant les étudiants à risque d’absentéisme.
-
-## Vidéo de démonstration
-
-[![Aperçu animé de la vidéo PrésenceQR](VIDEO_PRESENCE_QR_PREVIEW.gif)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
-
-> Aperçu animé automatique — cliquez pour ouvrir la vidéo complète en HD avec audio (**[VIDEO_PRESENCE_QR.mp4](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)**) ou [télécharger directement](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4).
 
 ## Installation et lancement
 
