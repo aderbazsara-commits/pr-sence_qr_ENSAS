@@ -1,6 +1,6 @@
 # PrésenceQR : ENSA Safi
 
-## 🎬 Démonstration vidéo complète *(1 min 20 · Full HD · avec voix off)*
+## 🎬 Démonstration vidéo complète
 
 [![Regarder la vidéo](https://img.shields.io/badge/%E2%96%B6_Regarder_la_vid%C3%A9o-1e5b94?style=for-the-badge)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
 [![Télécharger MP4](https://img.shields.io/badge/%E2%AC%87_T%C3%A9l%C3%A9charger_MP4_(28_Mo)-1f6e4a?style=for-the-badge)](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4)
