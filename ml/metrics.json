@@ -1,0 +1,704 @@
+{
+  "version": "2.0.0",
+  "date": "2026-12-26",
+  "architectureRetenue": "Régression logistique (L2)",
+  "justificationChoix": "La régression logistique régularisée (L2) est retenue face au MLP : AUC équivalente (0.803 vs 0.802 sur H1), meilleure calibration sur H1 (Brier 0.096 vs 0.097), poids 2× plus léger (1 234 vs 2 687 octets) et explicabilité exacte facteur par facteur (aucun effet boîte noire).",
+  "tailleOctets": {
+    "logreg": 1234,
+    "mlp": 2687
+  },
+  "protocole": {
+    "nbEtudiants": 120,
+    "nbSeancesParEtudiant": 20,
+    "fenetreHistorique": 5,
+    "decoupage": "80 entraînement / 20 validation / 20 test (par étudiant, mélange Fisher-Yates)",
+    "nbGraines": 20,
+    "seuilEvaluation": 0.3,
+    "tauxAbsenceTrainPct": 19.6,
+    "tauxAbsenceTestPct": 32
+  },
+  "comparaison": {
+    "H1": {
+      "hasard": {
+        "auc": {
+          "moy": 0.495,
+          "ecart": 0.049,
+          "ic95": 0.021
+        },
+        "brier": {
+          "moy": 0.335,
+          "ecart": 0.02,
+          "ic95": 0.009
+        },
+        "logLoss": {
+          "moy": 1.004,
+          "ecart": 0.061,
+          "ic95": 0.027
+        },
+        "f1": {
+          "moy": 0.295,
+          "ecart": 0.083,
+          "ic95": 0.036
+        },
+        "precision": {
+          "moy": 0.192,
+          "ecart": 0.068,
+          "ic95": 0.03
+        },
+        "rappel": {
+          "moy": 0.685,
+          "ecart": 0.067,
+          "ic95": 0.029
+        },
+        "topPrecision": {
+          "moy": 0.192,
+          "ecart": 0.084,
+          "ic95": 0.037
+        },
+        "topRappel": {
+          "moy": 0.147,
+          "ecart": 0.043,
+          "ic95": 0.019
+        }
+      },
+      "regle": {
+        "auc": {
+          "moy": 0.729,
+          "ecart": 0.071,
+          "ic95": 0.031
+        },
+        "brier": {
+          "moy": 0.117,
+          "ecart": 0.016,
+          "ic95": 0.007
+        },
+        "logLoss": {
+          "moy": 0.387,
+          "ecart": 0.043,
+          "ic95": 0.019
+        },
+        "f1": {
+          "moy": 0.562,
+          "ecart": 0.127,
+          "ic95": 0.056
+        },
+        "precision": {
+          "moy": 0.582,
+          "ecart": 0.134,
+          "ic95": 0.059
+        },
+        "rappel": {
+          "moy": 0.543,
+          "ecart": 0.122,
+          "ic95": 0.053
+        },
+        "topPrecision": {
+          "moy": 0.574,
+          "ecart": 0.164,
+          "ic95": 0.072
+        },
+        "topRappel": {
+          "moy": 0.449,
+          "ecart": 0.078,
+          "ic95": 0.034
+        }
+      },
+      "logreg_sans_l2": {
+        "auc": {
+          "moy": 0.804,
+          "ecart": 0.052,
+          "ic95": 0.023
+        },
+        "brier": {
+          "moy": 0.096,
+          "ecart": 0.013,
+          "ic95": 0.006
+        },
+        "logLoss": {
+          "moy": 0.332,
+          "ecart": 0.036,
+          "ic95": 0.016
+        },
+        "f1": {
+          "moy": 0.599,
+          "ecart": 0.113,
+          "ic95": 0.049
+        },
+        "precision": {
+          "moy": 0.688,
+          "ecart": 0.122,
+          "ic95": 0.054
+        },
+        "rappel": {
+          "moy": 0.534,
+          "ecart": 0.112,
+          "ic95": 0.049
+        },
+        "topPrecision": {
+          "moy": 0.656,
+          "ecart": 0.197,
+          "ic95": 0.086
+        },
+        "topRappel": {
+          "moy": 0.512,
+          "ecart": 0.073,
+          "ic95": 0.032
+        }
+      },
+      "logreg": {
+        "auc": {
+          "moy": 0.803,
+          "ecart": 0.053,
+          "ic95": 0.023
+        },
+        "brier": {
+          "moy": 0.096,
+          "ecart": 0.013,
+          "ic95": 0.006
+        },
+        "logLoss": {
+          "moy": 0.333,
+          "ecart": 0.034,
+          "ic95": 0.015
+        },
+        "f1": {
+          "moy": 0.598,
+          "ecart": 0.122,
+          "ic95": 0.053
+        },
+        "precision": {
+          "moy": 0.709,
+          "ecart": 0.135,
+          "ic95": 0.059
+        },
+        "rappel": {
+          "moy": 0.523,
+          "ecart": 0.122,
+          "ic95": 0.054
+        },
+        "topPrecision": {
+          "moy": 0.658,
+          "ecart": 0.199,
+          "ic95": 0.087
+        },
+        "topRappel": {
+          "moy": 0.514,
+          "ecart": 0.072,
+          "ic95": 0.032
+        }
+      },
+      "mlp": {
+        "auc": {
+          "moy": 0.802,
+          "ecart": 0.053,
+          "ic95": 0.023
+        },
+        "brier": {
+          "moy": 0.097,
+          "ecart": 0.013,
+          "ic95": 0.006
+        },
+        "logLoss": {
+          "moy": 0.337,
+          "ecart": 0.036,
+          "ic95": 0.016
+        },
+        "f1": {
+          "moy": 0.593,
+          "ecart": 0.119,
+          "ic95": 0.052
+        },
+        "precision": {
+          "moy": 0.674,
+          "ecart": 0.128,
+          "ic95": 0.056
+        },
+        "rappel": {
+          "moy": 0.532,
+          "ecart": 0.117,
+          "ic95": 0.051
+        },
+        "topPrecision": {
+          "moy": 0.658,
+          "ecart": 0.195,
+          "ic95": 0.086
+        },
+        "topRappel": {
+          "moy": 0.514,
+          "ecart": 0.069,
+          "ic95": 0.03
+        }
+      }
+    },
+    "H2": {
+      "hasard": {
+        "auc": {
+          "moy": 0.496,
+          "ecart": 0.014,
+          "ic95": 0.006
+        },
+        "brier": {
+          "moy": 0.334,
+          "ecart": 0.007,
+          "ic95": 0.003
+        },
+        "logLoss": {
+          "moy": 1.003,
+          "ecart": 0.021,
+          "ic95": 0.009
+        },
+        "f1": {
+          "moy": 0.395,
+          "ecart": 0.028,
+          "ic95": 0.012
+        },
+        "precision": {
+          "moy": 0.277,
+          "ecart": 0.025,
+          "ic95": 0.011
+        },
+        "rappel": {
+          "moy": 0.694,
+          "ecart": 0.025,
+          "ic95": 0.011
+        },
+        "topPrecision": {
+          "moy": 0.269,
+          "ecart": 0.03,
+          "ic95": 0.013
+        },
+        "topRappel": {
+          "moy": 0.145,
+          "ecart": 0.013,
+          "ic95": 0.006
+        }
+      },
+      "regle": {
+        "auc": {
+          "moy": 0.707,
+          "ecart": 0.019,
+          "ic95": 0.008
+        },
+        "brier": {
+          "moy": 0.168,
+          "ecart": 0.008,
+          "ic95": 0.003
+        },
+        "logLoss": {
+          "moy": 0.522,
+          "ecart": 0.02,
+          "ic95": 0.009
+        },
+        "f1": {
+          "moy": 0.575,
+          "ecart": 0.039,
+          "ic95": 0.017
+        },
+        "precision": {
+          "moy": 0.597,
+          "ecart": 0.04,
+          "ic95": 0.018
+        },
+        "rappel": {
+          "moy": 0.556,
+          "ecart": 0.039,
+          "ic95": 0.017
+        },
+        "topPrecision": {
+          "moy": 0.591,
+          "ecart": 0.046,
+          "ic95": 0.02
+        },
+        "topRappel": {
+          "moy": 0.32,
+          "ecart": 0.019,
+          "ic95": 0.008
+        }
+      },
+      "logreg_sans_l2": {
+        "auc": {
+          "moy": 0.785,
+          "ecart": 0.023,
+          "ic95": 0.01
+        },
+        "brier": {
+          "moy": 0.148,
+          "ecart": 0.008,
+          "ic95": 0.003
+        },
+        "logLoss": {
+          "moy": 0.477,
+          "ecart": 0.025,
+          "ic95": 0.011
+        },
+        "f1": {
+          "moy": 0.595,
+          "ecart": 0.039,
+          "ic95": 0.017
+        },
+        "precision": {
+          "moy": 0.644,
+          "ecart": 0.046,
+          "ic95": 0.02
+        },
+        "rappel": {
+          "moy": 0.555,
+          "ecart": 0.045,
+          "ic95": 0.02
+        },
+        "topPrecision": {
+          "moy": 0.764,
+          "ecart": 0.064,
+          "ic95": 0.028
+        },
+        "topRappel": {
+          "moy": 0.413,
+          "ecart": 0.022,
+          "ic95": 0.01
+        }
+      },
+      "logreg": {
+        "auc": {
+          "moy": 0.784,
+          "ecart": 0.024,
+          "ic95": 0.01
+        },
+        "brier": {
+          "moy": 0.148,
+          "ecart": 0.008,
+          "ic95": 0.003
+        },
+        "logLoss": {
+          "moy": 0.472,
+          "ecart": 0.024,
+          "ic95": 0.011
+        },
+        "f1": {
+          "moy": 0.593,
+          "ecart": 0.04,
+          "ic95": 0.018
+        },
+        "precision": {
+          "moy": 0.66,
+          "ecart": 0.039,
+          "ic95": 0.017
+        },
+        "rappel": {
+          "moy": 0.54,
+          "ecart": 0.053,
+          "ic95": 0.023
+        },
+        "topPrecision": {
+          "moy": 0.764,
+          "ecart": 0.063,
+          "ic95": 0.028
+        },
+        "topRappel": {
+          "moy": 0.413,
+          "ecart": 0.022,
+          "ic95": 0.009
+        }
+      },
+      "mlp": {
+        "auc": {
+          "moy": 0.785,
+          "ecart": 0.023,
+          "ic95": 0.01
+        },
+        "brier": {
+          "moy": 0.147,
+          "ecart": 0.007,
+          "ic95": 0.003
+        },
+        "logLoss": {
+          "moy": 0.469,
+          "ecart": 0.018,
+          "ic95": 0.008
+        },
+        "f1": {
+          "moy": 0.595,
+          "ecart": 0.04,
+          "ic95": 0.017
+        },
+        "precision": {
+          "moy": 0.641,
+          "ecart": 0.045,
+          "ic95": 0.02
+        },
+        "rappel": {
+          "moy": 0.557,
+          "ecart": 0.045,
+          "ic95": 0.02
+        },
+        "topPrecision": {
+          "moy": 0.765,
+          "ecart": 0.064,
+          "ic95": 0.028
+        },
+        "topRappel": {
+          "moy": 0.413,
+          "ecart": 0.023,
+          "ic95": 0.01
+        }
+      }
+    }
+  },
+  "courbeSeuils": [
+    {
+      "seuil": 0.1,
+      "partSignalee": 45.3,
+      "rappel": 79,
+      "precision": 34.8,
+      "faussesAlertesPour100": 29.9,
+      "tauxFauxPositifs": 37,
+      "f1": 0.476
+    },
+    {
+      "seuil": 0.15,
+      "partSignalee": 29.3,
+      "rappel": 70.1,
+      "precision": 46.6,
+      "faussesAlertesPour100": 15.5,
+      "tauxFauxPositifs": 19.2,
+      "f1": 0.558
+    },
+    {
+      "seuil": 0.2,
+      "partSignalee": 23.1,
+      "rappel": 64.2,
+      "precision": 54,
+      "faussesAlertesPour100": 10.5,
+      "tauxFauxPositifs": 13,
+      "f1": 0.584
+    },
+    {
+      "seuil": 0.25,
+      "partSignalee": 18,
+      "rappel": 57.8,
+      "precision": 62.7,
+      "faussesAlertesPour100": 6.5,
+      "tauxFauxPositifs": 8.1,
+      "f1": 0.6
+    },
+    {
+      "seuil": 0.3,
+      "partSignalee": 15.2,
+      "rappel": 53.3,
+      "precision": 68.3,
+      "faussesAlertesPour100": 4.7,
+      "tauxFauxPositifs": 5.8,
+      "f1": 0.597
+    },
+    {
+      "seuil": 0.35,
+      "partSignalee": 13.6,
+      "rappel": 50.8,
+      "precision": 72.6,
+      "faussesAlertesPour100": 3.5,
+      "tauxFauxPositifs": 4.4,
+      "f1": 0.596
+    },
+    {
+      "seuil": 0.4,
+      "partSignalee": 12.3,
+      "rappel": 48.1,
+      "precision": 75.5,
+      "faussesAlertesPour100": 2.8,
+      "tauxFauxPositifs": 3.5,
+      "f1": 0.586
+    },
+    {
+      "seuil": 0.45,
+      "partSignalee": 11.3,
+      "rappel": 45.7,
+      "precision": 78.6,
+      "faussesAlertesPour100": 2.2,
+      "tauxFauxPositifs": 2.7,
+      "f1": 0.575
+    },
+    {
+      "seuil": 0.5,
+      "partSignalee": 10.5,
+      "rappel": 44.1,
+      "precision": 82.3,
+      "faussesAlertesPour100": 1.7,
+      "tauxFauxPositifs": 2.1,
+      "f1": 0.57
+    },
+    {
+      "seuil": 0.55,
+      "partSignalee": 9.7,
+      "rappel": 41.6,
+      "precision": 83.5,
+      "faussesAlertesPour100": 1.4,
+      "tauxFauxPositifs": 1.8,
+      "f1": 0.551
+    },
+    {
+      "seuil": 0.6,
+      "partSignalee": 8.8,
+      "rappel": 38.9,
+      "precision": 86.5,
+      "faussesAlertesPour100": 1,
+      "tauxFauxPositifs": 1.2,
+      "f1": 0.532
+    },
+    {
+      "seuil": 0.65,
+      "partSignalee": 8.3,
+      "rappel": 37.3,
+      "precision": 87.4,
+      "faussesAlertesPour100": 0.9,
+      "tauxFauxPositifs": 1.1,
+      "f1": 0.518
+    },
+    {
+      "seuil": 0.7,
+      "partSignalee": 7.9,
+      "rappel": 35.5,
+      "precision": 86.8,
+      "faussesAlertesPour100": 0.8,
+      "tauxFauxPositifs": 1,
+      "f1": 0.498
+    },
+    {
+      "seuil": 0.75,
+      "partSignalee": 7.4,
+      "rappel": 33.6,
+      "precision": 88.7,
+      "faussesAlertesPour100": 0.6,
+      "tauxFauxPositifs": 0.8,
+      "f1": 0.481
+    },
+    {
+      "seuil": 0.8,
+      "partSignalee": 7,
+      "rappel": 32.2,
+      "precision": 90,
+      "faussesAlertesPour100": 0.4,
+      "tauxFauxPositifs": 0.6,
+      "f1": 0.468
+    }
+  ],
+  "matriceConfusionTest": {
+    "seuil": 0.3,
+    "graine": 1,
+    "total": 300,
+    "vp": 68,
+    "fp": 14,
+    "fn": 28,
+    "vn": 190,
+    "precision": 0.829,
+    "rappel": 0.708,
+    "f1": 0.764,
+    "exactitude": 0.86,
+    "tauxFauxPositifs": 0.069
+  },
+  "erreursExemples": [
+    {
+      "type": "Faux positif",
+      "proba": 0.882,
+      "d": {
+        "tauxPresenceRecent": 0.2,
+        "absencesConsecutives": 3,
+        "tendanceAbsence": 0.75,
+        "creneauHoraire": 14,
+        "retardMoyenMin": 3.7
+      },
+      "explication": "Risque élevé (88 %) : lié principalement à absences récentes (80 %), absences consécutives (3 de suite), hausse récente des absences (+75 pts) ; nuancé par horaire habituel (hors 8h)."
+    },
+    {
+      "type": "Faux positif",
+      "proba": 0.806,
+      "d": {
+        "tauxPresenceRecent": 0.2,
+        "absencesConsecutives": 2,
+        "tendanceAbsence": 0.333,
+        "creneauHoraire": 16,
+        "retardMoyenMin": 0.9
+      },
+      "explication": "Risque élevé (81 %) : lié principalement à absences récentes (80 %), absences consécutives (2 de suite), créneau de fin de journée (16h) ; nuancé par horaire habituel (hors 8h)."
+    },
+    {
+      "type": "Faux positif",
+      "proba": 0.673,
+      "d": {
+        "tauxPresenceRecent": 0.6,
+        "absencesConsecutives": 2,
+        "tendanceAbsence": 0.444,
+        "creneauHoraire": 8,
+        "retardMoyenMin": 1
+      },
+      "explication": "Risque élevé (67 %) : lié principalement à absences consécutives (2 de suite), hausse récente des absences (+44 pts), créneau très matinal (8h) ; nuancé par horaire habituel (hors 16h)."
+    },
+    {
+      "type": "Faux négatif",
+      "proba": 0.026,
+      "d": {
+        "tauxPresenceRecent": 0.8,
+        "absencesConsecutives": 0,
+        "tendanceAbsence": -0.667,
+        "creneauHoraire": 14,
+        "retardMoyenMin": 0
+      },
+      "explication": "Risque faible (3 %) : lié principalement à absences récentes (20 %) ; nuancé par dynamique en amélioration."
+    },
+    {
+      "type": "Faux négatif",
+      "proba": 0.039,
+      "d": {
+        "tauxPresenceRecent": 1,
+        "absencesConsecutives": 0,
+        "tendanceAbsence": -0.125,
+        "creneauHoraire": 10,
+        "retardMoyenMin": 0.2
+      },
+      "explication": "Risque faible (4 %) : aucun facteur de risque notable détecté, porté par assiduité récente solide et dynamique en amélioration."
+    }
+  ],
+  "descripteurs": [
+    {
+      "nom": "tauxAbsenceRecent",
+      "poids": 0.711,
+      "description": "Part de séances manquées sans justificatif accepté sur les 5 dernières séances."
+    },
+    {
+      "nom": "absencesConsecutives",
+      "poids": 0.615,
+      "description": "Nombre d’absences injustifiées d’affilée juste avant cette séance (plafonné à 5)."
+    },
+    {
+      "nom": "tendanceAbsence",
+      "poids": 0.452,
+      "description": "Écart entre le taux d’absence des 3 dernières séances et celui des séances précédentes."
+    },
+    {
+      "nom": "creneauTot",
+      "poids": 0.345,
+      "description": "Indicateur de séance programmée tôt le matin (8h ou avant)."
+    },
+    {
+      "nom": "creneauTard",
+      "poids": 0.233,
+      "description": "Indicateur de séance programmée en fin d’après-midi (16h ou après)."
+    },
+    {
+      "nom": "retardMoyenMin",
+      "poids": 0.065,
+      "description": "Retard moyen (en minutes) sur les séances où l’étudiant était présent."
+    }
+  ],
+  "biais": -1.741,
+  "limites": [
+    "Modèle entraîné uniquement sur des données synthétiques : il reflète surtout les hypothèses du générateur (H1).",
+    "Ne capte pas les causes réelles hors historique (maladie subite, problème familial, transport, examen).",
+    "Les absences justifiées acceptées sont exclues du calcul de risque pour éviter de pénaliser un étudiant excusé.",
+    "La probabilité affichée reste une estimation statistique : même un bon classement produit des fausses alertes."
+  ],
+  "usagesDeconseilles": [
+    "Sanctionner, noter ou pénaliser automatiquement un étudiant.",
+    "Afficher le score d’un étudiant devant le groupe ou à l’étudiant lui-même.",
+    "Remplacer le jugement pédagogique de l’enseignant.",
+    "Utiliser le modèle en production réelle sans ré-évaluation sur des historiques réels anonymisés."
+  ]
+}

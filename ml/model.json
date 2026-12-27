@@ -1,0 +1,63 @@
+{
+  "type": "logreg",
+  "architecture": "Régression logistique (L2)",
+  "noms": [
+    "tauxAbsenceRecent",
+    "absencesConsecutives",
+    "tendanceAbsence",
+    "creneauTot",
+    "creneauTard",
+    "retardMoyenMin"
+  ],
+  "mu": [
+    0.1666666666666659,
+    0.5046666666666667,
+    0.05367133333333333,
+    0.25933333333333336,
+    0.266,
+    1.08753333333333
+  ],
+  "sd": [
+    0.2754067698675676,
+    1.2860708465019386,
+    0.2845843436397889,
+    0.4382688165447716,
+    0.4418642325420773,
+    1.0450061796733836
+  ],
+  "w": [
+    0.7108790412592608,
+    0.6151675237465817,
+    0.45152439757035084,
+    0.3445972207430191,
+    0.23289746641787465,
+    0.06545349299176717
+  ],
+  "b": -1.7406535713961104,
+  "seuils": {
+    "moyen": 0.2,
+    "eleve": 0.35
+  },
+  "seuilDefaut": 0.3,
+  "version": "2.0.0",
+  "date": "2026-12-26",
+  "graine": 1,
+  "outil": "node scripts/ml/entrainer.mjs (JS pur, zéro dépendance)",
+  "hyperparametres": {
+    "lr": 0.5,
+    "l2": 0.01,
+    "iterations": 900
+  },
+  "hypotheses": {
+    "b0": -3,
+    "recent": 2.8,
+    "consec": 0.45,
+    "tendance": 0.7,
+    "tot": 0.55,
+    "tard": 0.35,
+    "retard": 0.04,
+    "sigmaEtu": 0.6,
+    "fatigueSemestre": 0.03
+  },
+  "donnees": "synthetiques"
+}

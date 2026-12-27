@@ -1,0 +1,42 @@
+{
+  "name": "presence-qr",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "format": "prettier --write src tests scripts",
+    "pb:serve": "node scripts/serve.mjs",
+    "seed": "node scripts/seed.mjs",
+    "seed:historique": "node scripts/seed-historique.mjs",
+    "seed:departement": "node scripts/seed-departement.mjs",
+    "emails:etudiants": "node scripts/emails-etudiants.mjs",
+    "ml:train": "node scripts/ml/entrainer.mjs",
+    "ml:test": "vitest run tests/unit/ml.test.js",
+    "test:unit": "vitest run",
+    "test:access": "node --test tests/access/*.test.js",
+    "test": "vitest run && node --test tests/access/*.test.js"
+  },
+  "dependencies": {
+    "dejavu-fonts-ttf": "^2.37.3",
+    "pdfkit": "^0.16.0",
+    "pinia": "^2.3.1",
+    "pocketbase": "^0.25.2",
+    "qrcode": "^1.5.4",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "eslint": "^9.21.0",
+    "eslint-plugin-vue": "^9.32.0",
+    "globals": "^15.15.0",
+    "prettier": "^3.5.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

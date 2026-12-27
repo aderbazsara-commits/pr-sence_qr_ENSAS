@@ -1,0 +1,14 @@
+node_modules
+pb_data
+pb_data_backup
+bin/pb_data
+pb_public
+.env
+*.db
+*.db-shm
+*.db-wal
+bin/pocketbase
+bin/pocketbase.exe
+.DS_Store
+coverage
+dist
