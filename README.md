@@ -10,9 +10,9 @@ Application web locale pour faire l’appel par **QR code** sur le réseau de l�
 
 ## Vidéo de démonstration
 
-[![Regarder la vidéo de démonstration PrésenceQR](VIDEO_PRESENCE_QR_PREVIEW.png)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
+[![Aperçu animé de la vidéo PrésenceQR](VIDEO_PRESENCE_QR_PREVIEW.gif)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
 
-> Cliquez sur l’image ci-dessus pour ouvrir et lire **[VIDEO_PRESENCE_QR.mp4](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)** *(ou [télécharger la vidéo directement](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4)).*
+> Aperçu animé automatique — cliquez pour ouvrir la vidéo complète en HD avec audio (**[VIDEO_PRESENCE_QR.mp4](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)**) ou [télécharger directement](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4).
 
 ## Installation et lancement
 
