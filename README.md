@@ -9,8 +9,10 @@ Application web locale pour faire l’appel par **QR code** sur le réseau de l�
 - **Module IA** : modèle léger entraîné localement signalant les étudiants à risque d’absentéisme.
 
 ## Vidéo de démonstration
-- [Voir la vidéo PrésenceQR (VIDEO_PRESENCE_QR.mp4)](VIDEO_PRESENCE_QR.mp4)
-- Lien direct GitHub : https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4
+
+[![Regarder la vidéo de démonstration PrésenceQR](VIDEO_PRESENCE_QR_PREVIEW.png)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
+
+> Cliquez sur l’image ci-dessus pour ouvrir et lire **[VIDEO_PRESENCE_QR.mp4](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)** *(ou [télécharger la vidéo directement](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4)).*
 
 ## Installation et lancement
 
