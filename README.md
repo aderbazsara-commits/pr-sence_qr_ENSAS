@@ -1,10 +1,13 @@
 # PrésenceQR : ENSA Safi
 
-## [▶ Voir la vidéo de démonstration (VIDEO_PRESENCE_QR.mp4)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
+## 🎬 Démonstration vidéo complète *(1 min 20 · Full HD · avec voix off)*
+
+[![Regarder la vidéo](https://img.shields.io/badge/%E2%96%B6_Regarder_la_vid%C3%A9o-1e5b94?style=for-the-badge)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
+[![Télécharger MP4](https://img.shields.io/badge/%E2%AC%87_T%C3%A9l%C3%A9charger_MP4_(28_Mo)-1f6e4a?style=for-the-badge)](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4)
 
 [![Voir la vidéo PrésenceQR](VIDEO_PRESENCE_QR_PREVIEW.gif)](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)
 
-> **[▶ Cliquer ici pour regarder la vidéo en HD avec audio](https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/VIDEO_PRESENCE_QR.mp4)** · **[Télécharger la vidéo (.mp4)](https://raw.githubusercontent.com/aderbazsara-commits/pr-sence_qr_ENSAS/main/VIDEO_PRESENCE_QR.mp4)**
+> **Cliquez sur l’aperçu animé ou sur le bouton vert ci-dessus pour télécharger la vidéo complète (`VIDEO_PRESENCE_QR.mp4`, 1080p, audio inclus).**
 
 ## Rôle du projet
 Application web locale pour faire l’appel par **QR code** sur le réseau de l’école, sans Internet (Vue.js 3 + Vite + PocketBase).
