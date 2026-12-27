@@ -8,6 +8,10 @@ Application web locale pour faire l’appel par **QR code** sur le réseau de l�
 - **Administrateur** : gère les utilisateurs (enseignants avec leurs modules/groupes, étudiants, onglet **Appareils**), l’import CSV avec prévisualisation, le référentiel (filières, groupes, modules) et le journal d’audit.
 - **Module IA** : modèle léger entraîné localement signalant les étudiants à risque d’absentéisme.
 
+## Vidéo de démonstration
+- [Voir la vidéo PrésenceQR (VIDEO_PRESENCE_QR.mp4)](docs/demo/VIDEO_PRESENCE_QR.mp4)
+- Lien direct GitHub : https://github.com/aderbazsara-commits/pr-sence_qr_ENSAS/blob/main/docs/demo/VIDEO_PRESENCE_QR.mp4
+
 ## Installation et lancement
 
 ### Prérequis
