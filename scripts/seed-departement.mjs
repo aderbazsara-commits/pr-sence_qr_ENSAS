@@ -34,14 +34,14 @@ const PRENOMS = [
   'Mohamed', 'Ahmed', 'Youssef', 'Omar', 'Anas', 'Hamza', 'Reda', 'Ayoub', 'Zakaria', 'Soufiane',
   'Mehdi', 'Ilyas', 'Yassine', 'Amine', 'Badr', 'Walid', 'Hicham', 'Karim', 'Nabil', 'Tarik',
   'Salma', 'Imane', 'Kenza', 'Sara', 'Meryem', 'Fatima Zahra', 'Hajar', 'Aya', 'Nour', 'Yasmine',
-  'Khadija', 'Asmae', 'Chaimae', 'Ikram', 'Soukaina', 'Rania', 'Zineb', 'Houda', 'Lamia', 'Ghita',
+  'Khadija', 'Asmae', 'Chaimae', 'Ikram', 'Soukaina', 'Rania', 'Zineb', 'Houda', 'Lamia', 'Ghita','khalid'
 ]
 const NOMS = [
   'Alaoui', 'Bennani', 'Chraibi', 'Dahbi', 'Idrissi', 'Berrada', 'Tazi', 'El Fassi', 'Benjelloun', 'Lahlou',
   'Amrani', 'Ouazzani', 'Sqalli', 'Kettani', 'Mansouri', 'Haddad', 'Zouhair', 'Raji', 'Belhaj', 'Skalli',
   'Naciri', 'Jabri', 'Filali', 'Guessous', 'Benkirane', 'Lazrak', 'Chaoui', 'Fennich', 'Moussaoui', 'Hakimi',
   'El Idrissi', 'Bouazza', 'Tahiri', 'Rahmouni', 'Essaadi', 'Ghazi', 'Boukhari', 'Daoudi', 'Zniber', 'Slaoui',
-  'Benali', 'Cherkaoui', 'Elalami', 'Fadili', 'Mernissi', 'Oulad', 'Ramdani', 'Saidi', 'Tounsi', 'Yacoubi',
+  'Benali', 'Cherkaoui', 'Elalami', 'Fadili', 'Mernissi', 'Oulad', 'Ramdani', 'Saidi', 'Tounsi', 'Yacoubi','fenikich'
 ]
 
 const pb = new PocketBase(PB_URL)
