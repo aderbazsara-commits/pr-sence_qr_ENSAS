@@ -87,7 +87,7 @@ if (qrBaseUrl) {
   console.log(`URL QR mobile  : ${qrBaseUrl} (${source})`)
 } else {
   console.warn(
-    'URL QR mobile  : aucune adresse IPv4 locale détectée (repli sur window.location.origin).',
+    'URL QR mobile  : aucune adresse IPv4 locale détectee (repli sur window.location.origin).',
   )
 }
 console.log('-------------------------------')
