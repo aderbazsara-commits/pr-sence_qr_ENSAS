@@ -1,12 +1,10 @@
-// Données du département Informatique (enseignants : liste publique du département ; AFFECTATIONS aux modules : fictives).
-// Étudiants : 100 % fictifs (générés dans seed-departement.mjs).
+
 
 export function sansAccents(s) {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 }
 
-// Règle des adresses académiques : 1re lettre du prénom + "." + nom (minuscules, sans accents/espaces/tirets) + @uca.ac.ma
-// Exemple : BENTAJER Ahmed -> a.bentajer@uca.ac.ma
+
 export function emailAcademique(prenom, nom) {
   const p = sansAccents(prenom).toLowerCase().replace(/[^a-z]/g, '')
   const n = sansAccents(nom).toLowerCase().replace(/[^a-z]/g, '')
@@ -79,11 +77,7 @@ export const OPTIONS_GIIA = {
   IDIA: 'Ingénierie des Données et Intelligence Artificielle',
 }
 
-// Trois filières du cycle ingénieur :
-// - Génie Informatique et Intelligence Artificielle : 1re année tronc commun (groupe GIIA sans option),
-//   2e et 3e années avec options GI (GI-2A, GI-3A) et IDIA (IDIA-2A, IDIA-3A).
-// - GTR et GATE : 1re, 2e et 3e années sans option.
-// Les AFFECTATIONS d'enseignants sont fictives (choisies d'après la spécialité) ; null = pas d'enseignant (ex. PFE).
+
 export const FILIERES = [
   {
     code: 'GI',
