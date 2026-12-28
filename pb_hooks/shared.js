@@ -401,6 +401,23 @@ function genererCodeCourt() {
   return brut.slice(0, 3) + '-' + brut.slice(3, 6)
 }
 
+// Ticket "photo" : expiration.signature, lié à la séance et à l'étudiant (2 minutes)
+function creerTicketPhoto(seanceId, userId) {
+  const exp = Date.now() + 120000
+  const sig = $security.hs256('photo|' + seanceId + '|' + userId + '|' + exp, getTokenSecret())
+  return exp + '.' + sig
+}
+
+function verifierTicketPhoto(ticket, seanceId, userId) {
+  const parts = String(ticket || '').split('.')
+  if (parts.length !== 2 || !(Number(parts[0]) >= Date.now())) return false
+  const attendu = $security.hs256(
+    'photo|' + seanceId + '|' + userId + '|' + parts[0],
+    getTokenSecret(),
+  )
+  return $security.equal(attendu, parts[1])
+}
+
 function getTokenSecret() {
   const envSecret = $os.getenv('PRESENCEQR_TOKEN_SECRET')
   if (envSecret && envSecret.length >= 16) return envSecret
@@ -822,6 +839,8 @@ function estEmailEtudiantValide(email) {
 }
 
 module.exports = {
+  creerTicketPhoto,
+  verifierTicketPhoto,
   genererJeton: genererJeton,
   verifierJeton: verifierJeton,
   normaliserCodeCourt: normaliserCodeCourt,

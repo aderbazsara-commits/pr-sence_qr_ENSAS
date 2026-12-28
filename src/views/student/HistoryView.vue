@@ -95,14 +95,21 @@
                     Motif : {{ l.justification.commentaire }}
                   </div>
                 </template>
-                <button
-                  v-else-if="!l.presence && l.seance.statut === 'close'"
-                  type="button"
-                  class="btn-secondary btn-sm"
-                  @click="ouvrirJustification(l.seance)"
-                >
-                  Justifier l’absence
-                </button>
+                                <template v-else-if="!l.presence && l.seance.statut === 'close'">
+                  <template v-if="dansLeDelai(l.seance)">
+                    <button
+                      type="button"
+                      class="btn-secondary btn-sm"
+                      @click="ouvrirJustification(l.seance)"
+                    >
+                      Justifier l’absence
+                    </button>
+                    <div class="text-muted" style="font-size: 0.82rem">
+                      Jusqu’au {{ formatDateHeure(dateLimite(l.seance)) }}
+                    </div>
+                  </template>
+                  <span v-else class="badge badge-neutral">Délai dépassé</span>
+                </template>
                 <span v-else class="text-muted">—</span>
               </td>
             </tr>
@@ -111,7 +118,7 @@
       </div>
     </div>
 
-    <div v-if="seanceCible" class="card">
+    <div v-if="seanceCible" ref="formJustif" class="card">
       <h2 style="margin-top: 0">
         Déposer une justification: {{ seanceCible.expand?.module?.code }} ({{
           formatDateHeure(seanceCible.debut)
@@ -155,7 +162,7 @@
 </template>
 
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { pb } from '@/lib/pb.js'
 import { formatDateHeure, formatDateHeureSecondes, formatHeure } from '@/lib/format.js'
 import { useAuthStore } from '@/stores/auth.js'
@@ -238,11 +245,22 @@ async function charger() {
     chargement.value = false
   }
 }
+function dateLimite(seance) {
+  const debut = new Date(seance.debut.replace(' ', 'T')).getTime()
+  return new Date(debut + 3 * 24 * 60 * 60 * 1000).toISOString()
+}
 
-function ouvrirJustification(seance) {
+function dansLeDelai(seance) {
+  return Date.now() <= new Date(dateLimite(seance)).getTime()
+}
+const formJustif = ref(null)
+
+async function ouvrirJustification(seance) {
   seanceCible.value = seance
   texteJustif.value = ''
   erreurJustif.value = ''
+  await nextTick()
+  formJustif.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
 const fichierJustif = ref(null)

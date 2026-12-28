@@ -21,6 +21,9 @@
     <div v-else-if="baseUrlAffichee" class="text-muted qr-hint">
       Accès mobile : <span class="mono">{{ baseUrlAffichee }}</span>
     </div>
+    <div v-if="baseUrlAffichee && !avertissementLocal" class="text-muted qr-hint">
+      Accès par PC : <span class="mono">{{ adressePc }}</span>
+    </div>
   </div>
 </template>
 
@@ -46,6 +49,15 @@ const avertissementLocal = computed(() => {
     return estHoteLocal(new URL(baseUrlAffichee.value).hostname)
   } catch {
     return false
+  }
+})
+
+const adressePc = computed(() => {
+  try {
+    const { hostname } = new URL(baseUrlAffichee.value)
+    return ['https:', '', `${hostname}:8443`].join('/')
+  } catch {
+    return ''
   }
 })
 

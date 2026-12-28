@@ -64,6 +64,8 @@ describe('Hygiène du bundle et contraintes de sécurité hors ligne', () => {
     for (const f of srcFiles) {
       const content = fs.readFileSync(f, 'utf8')
       for (const api of apisContexteSecurise) {
+        // Exception voulue : la photo de pointage exige la caméra en direct (servie en HTTPS)
+        if (api === 'getUserMedia' && f.endsWith('CameraCapture.vue')) continue
         assert.equal(
           content.includes(api),
           false,

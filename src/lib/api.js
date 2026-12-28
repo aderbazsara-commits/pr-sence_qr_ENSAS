@@ -2,6 +2,8 @@ import { pb } from './pb.js'
 import { entetesAppareil } from './device.js'
 
 const MESSAGES_ERREUR = {
+  PHOTO_REQUISE: 'Prenez une photo de votre visage pour pointer.',
+  PHOTO_INVALIDE: 'Photo refusée (JPEG ou PNG, 2 Mo maximum).',
   DEJA_POINTE: 'Vous avez déjà enregistré votre présence pour cette séance.',
   SEANCE_CLOSE: 'Cette séance est close : le pointage n’est plus accepté.',
   HORS_PLAGE: 'Pointage refusé : vous êtes en dehors de la plage horaire autorisée.',

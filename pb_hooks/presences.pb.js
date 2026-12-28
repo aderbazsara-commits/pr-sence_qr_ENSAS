@@ -2,6 +2,41 @@
 
 // Routes sécurisées de pointage et de gestion manuelle des présences
 
+// Le jeton QR expire en 20 s : on le vérifie dès le scan et on remet un ticket de 2 min
+// (lié à cet étudiant et à cette séance) pour laisser le temps de prendre la photo.
+routerAdd('POST', '/api/presenceqr/pointer/preparer', (e) => {
+  const shared = require(__hooks + '/shared.js')
+  const auth = shared.ensureActiveAuth(e)
+  if (!auth.ok) return e.json(auth.status, { code: auth.code, message: auth.message })
+  const user = auth.user
+  if (user.getString('role') !== 'etudiant') {
+    return e.json(403, { code: 'ACCES_REFUSE', message: 'Réservé aux étudiants.' })
+  }
+  if (!shared.checkRateLimit('preparer:' + user.id, 10, 60000)) {
+    return e.json(429, { code: 'TROP_DE_TENTATIVES', message: 'Trop de requêtes. Veuillez patienter.' })
+  }
+
+  const body = new DynamicModel({ seanceId: '', jeton: '' })
+  e.bindBody(body)
+  let seance
+  try {
+    seance = $app.findRecordById('seances', body.seanceId)
+  } catch {
+    return e.json(404, { code: 'SEANCE_INTROUVABLE', message: 'Séance introuvable.' })
+  }
+  if (user.getString('groupeId') !== seance.getString('groupe')) {
+    return e.json(403, { code: 'MAUVAIS_GROUPE', message: 'Vous n’appartenez pas au groupe de cette séance.' })
+  }
+  const check = shared.verifierJeton(body.jeton, seance.id, shared.getTokenSecret(), Date.now())
+  if (!check.valide) {
+    return e.json(400, {
+      code: check.motif === 'JETON_EXPIRE' ? 'JETON_EXPIRE' : 'JETON_INVALIDE',
+      message: 'Le QR code est expiré ou invalide.',
+    })
+  }
+  return e.json(200, { ticket: shared.creerTicketPhoto(seance.id, user.id) })
+})
+
 routerAdd('POST', '/api/presenceqr/pointer', (e) => {
   const shared = require(__hooks + '/shared.js')
   const auth = shared.ensureActiveAuth(e)
@@ -28,6 +63,7 @@ routerAdd('POST', '/api/presenceqr/pointer', (e) => {
     seanceId: '',
     jeton: '',
     codeCourt: '',
+    ticket: '',
   })
   e.bindBody(body)
 
@@ -88,7 +124,15 @@ routerAdd('POST', '/api/presenceqr/pointer', (e) => {
 
   // S08 : vérification du jeton signé ou du code court au moment de l'écriture
   let saisie = ''
-  if (body.jeton) {
+  if (body.ticket) {
+    if (!shared.verifierTicketPhoto(body.ticket, seance.id, user.id)) {
+      return e.json(400, {
+        code: 'JETON_EXPIRE',
+        message: 'Le délai de prise de photo est dépassé. Scannez à nouveau le QR code.',
+      })
+    }
+    saisie = 'qr'
+  } else if (body.jeton) {
     const check = shared.verifierJeton(body.jeton, seance.id, shared.getTokenSecret(), nowMs)
     if (!check.valide) {
       return e.json(400, {
@@ -127,6 +171,17 @@ routerAdd('POST', '/api/presenceqr/pointer', (e) => {
       code: 'DEJA_POINTE',
       message: 'Vous avez déjà pointé votre présence pour cette séance.',
     })
+  }
+
+  // Photo obligatoire au pointage (désactivable avec PRESENCEQR_PHOTO_OBLIGATOIRE=false)
+  let photos = []
+  try {
+    photos = e.findUploadedFiles('photo')
+  } catch {
+    // aucun fichier envoyé
+  }
+  if (photos.length === 0 && $os.getenv('PRESENCEQR_PHOTO_OBLIGATOIRE') !== 'false') {
+    return e.json(400, { code: 'PHOTO_REQUISE', message: 'Prenez une photo de votre visage pour pointer.' })
   }
 
   // Protection anti-partage de comptes :
@@ -293,6 +348,7 @@ routerAdd('POST', '/api/presenceqr/pointer', (e) => {
   rec.set('arrivee', arriveeIso)
   rec.set('statut', statut)
   rec.set('saisie', saisie)
+  if (photos.length > 0) rec.set('photo', photos[0])
   rec.set('auteurCreation', user.id)
   rec.set('ipClient', ipClient)
   rec.set('userAgent', userAgent.slice(0, 290))
@@ -307,6 +363,12 @@ routerAdd('POST', '/api/presenceqr/pointer', (e) => {
       return e.json(409, {
         code: 'DEJA_POINTE',
         message: 'Vous avez déjà pointé votre présence pour cette séance.',
+      })
+    }
+    if (msg.indexOf('photo') !== -1) {
+      return e.json(400, {
+        code: 'PHOTO_INVALIDE',
+        message: 'Photo refusée (JPEG ou PNG, 2 Mo maximum).',
       })
     }
     throw err
@@ -439,8 +501,19 @@ routerAdd('POST', '/api/presenceqr/seance/{id}/manuelle', (e) => {
     const seuilRetardMin = Math.max(0, seance.getInt('seuilRetardMin') || 15)
     const statut =
       Number.isFinite(debutMs) && nowMs > debutMs + seuilRetardMin * 60000 ? 'retard' : 'present'
+    // Photo obligatoire aussi pour le pointage manuel
+    let photos = []
+    try {
+      photos = e.findUploadedFiles('photo')
+    } catch {
+      // aucun fichier envoyé
+    }
+    if (photos.length === 0 && $os.getenv('PRESENCEQR_PHOTO_OBLIGATOIRE') !== 'false') {
+      return e.json(400, { code: 'PHOTO_REQUISE', message: 'Prenez la photo de l’étudiant.' })
+    }
     const col = $app.findCollectionByNameOrId('presences')
     const rec = new Record(col)
+    if (photos.length > 0) rec.set('photo', photos[0])
     rec.set('seance', seance.id)
     rec.set('etudiant', etu.id)
     rec.set('arrivee', new Date(nowMs).toISOString())
@@ -532,6 +605,7 @@ onRecordUpdateRequest((e) => {
   e.record.set('etudiant', orig.getString('etudiant'))
   e.record.set('auteurCreation', orig.getString('auteurCreation'))
   e.record.set('saisie', orig.getString('saisie'))
+  e.record.set('photo', orig.getString('photo'))
   e.record.set('ipClient', orig.getString('ipClient'))
   e.record.set('userAgent', orig.getString('userAgent'))
   e.record.set('deviceHash', orig.getString('deviceHash'))

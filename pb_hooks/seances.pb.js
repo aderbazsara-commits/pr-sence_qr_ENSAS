@@ -398,6 +398,7 @@ routerAdd('GET', '/api/presenceqr/seance/{id}/feuille', (e) => {
       arrivee: p.getString('arrivee'),
       statut: p.getString('statut'),
       saisie: p.getString('saisie'),
+      photo: p.getString('photo'),
     }
   }
 
@@ -420,6 +421,7 @@ routerAdd('GET', '/api/presenceqr/seance/{id}/feuille', (e) => {
         arrivee: null,
         saisie: null,
         presenceId: null,
+        photo: '',
       }
     }
     if (p.statut === 'retard') retards += 1
@@ -434,6 +436,7 @@ routerAdd('GET', '/api/presenceqr/seance/{id}/feuille', (e) => {
       arrivee: p.arrivee,
       saisie: p.saisie,
       presenceId: p.id,
+      photo: p.photo,
     }
   })
 

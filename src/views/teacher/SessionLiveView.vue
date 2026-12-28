@@ -196,6 +196,7 @@
           </button>
         </div>
       </div>
+      <GaleriePhotos :lignes="lignesLive" style="margin-bottom: 0.75rem" />
       <PresenceTable
         :lignes="lignesFiltrees"
         :afficher-groupe="true"
@@ -277,6 +278,7 @@ import { useToastStore } from '@/stores/toast.js'
 import QrDisplay from '@/components/QrDisplay.vue'
 import PresenceCounter from '@/components/PresenceCounter.vue'
 import PresenceTable from '@/components/PresenceTable.vue'
+import GaleriePhotos from '@/components/GaleriePhotos.vue'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import RisquesPanel from '@/components/RisquesPanel.vue'
 
@@ -346,6 +348,7 @@ async function chargerFeuille() {
         statut: l.statut,
         arrivee: l.arrivee,
         saisie: l.saisie,
+        photo: l.photo,
       }))
   } catch (err) {
     erreur.value = err.message || 'Impossible de charger la feuille.'
@@ -407,9 +410,16 @@ const lignesLive = computed(() => {
   return feuille.value.lignes.map((l) => {
     const p = mapP.get(l.etudiantId)
     if (!p) {
-      return { ...l, statut: 'absent', arrivee: null, saisie: null }
+      return { ...l, statut: 'absent', arrivee: null, saisie: null, photo: '' }
     }
-    return { ...l, statut: p.statut, arrivee: p.arrivee, saisie: p.saisie }
+    return {
+      ...l,
+      presenceId: p.id,
+      statut: p.statut,
+      arrivee: p.arrivee,
+      saisie: p.saisie,
+      photo: p.photo,
+    }
   })
 })
 

@@ -42,6 +42,7 @@
 
     <div v-if="feuille" class="card">
       <h2 style="margin-top: 0">Liste nominale (présents et absents)</h2>
+      <GaleriePhotos :lignes="feuille.lignes" style="margin-bottom: 0.75rem" />
       <PresenceTable
         :lignes="feuille.lignes"
         :editable="true"
@@ -88,11 +89,20 @@
             required
           />
         </div>
+        <div v-if="actionManuelle === 'ajouter'" class="form-group">
+          <label>Photo de l’étudiant (obligatoire)</label>
+          <CameraCapture
+            :key="cibleManuelle.etudiantId"
+            face="environment"
+            @photo="(p) => (photoManuelle = p)"
+          />
+        </div>
         <div class="flex-wrap" style="justify-content: flex-end">
           <button type="button" class="btn-secondary" @click="cibleManuelle = null">Annuler</button>
           <button
             type="button"
             :class="actionManuelle === 'retirer' ? 'btn-danger' : 'btn-primary'"
+            :disabled="actionManuelle === 'ajouter' && !photoManuelle"
             @click="validerActionManuelle"
           >
             Confirmer
@@ -113,6 +123,8 @@ import { formatDateHeure, formatHeure } from '@/lib/format.js'
 import { useToastStore } from '@/stores/toast.js'
 import PresenceCounter from '@/components/PresenceCounter.vue'
 import PresenceTable from '@/components/PresenceTable.vue'
+import CameraCapture from '@/components/CameraCapture.vue'
+import GaleriePhotos from '@/components/GaleriePhotos.vue'
 
 const route = useRoute()
 const toast = useToastStore()
@@ -125,6 +137,7 @@ const exportEnCours = ref(false)
 const cibleManuelle = ref(null)
 const actionManuelle = ref('ajouter')
 const motifManuel = ref('')
+const photoManuelle = ref(null)
 
 async function charger() {
   erreur.value = ''
@@ -139,6 +152,7 @@ function demanderActionManuelle(ligne, action) {
   cibleManuelle.value = ligne
   actionManuelle.value = action
   motifManuel.value = ''
+  photoManuelle.value = null
 }
 
 async function validerActionManuelle() {
@@ -160,14 +174,14 @@ async function validerActionManuelle() {
       cibleManuelle.value = null
       return
     }
-    await apiRequest(`/api/presenceqr/seance/${seanceId}/manuelle`, {
-      method: 'POST',
-      body: {
-        etudiantId: cibleManuelle.value.etudiantId,
-        action: actionManuelle.value,
-        motif: motifManuel.value.trim(),
-      },
-    })
+    const body = new FormData()
+    body.append('etudiantId', cibleManuelle.value.etudiantId)
+    body.append('action', actionManuelle.value)
+    body.append('motif', motifManuel.value.trim())
+    if (actionManuelle.value === 'ajouter' && photoManuelle.value) {
+      body.append('photo', photoManuelle.value, 'visage.jpg')
+    }
+    await apiRequest(`/api/presenceqr/seance/${seanceId}/manuelle`, { method: 'POST', body })
     toast.push('Feuille mise à jour et action journalisée.', 'success')
     cibleManuelle.value = null
     await charger()

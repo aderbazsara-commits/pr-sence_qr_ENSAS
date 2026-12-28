@@ -353,3 +353,21 @@ routerAdd('GET', '/api/presenceqr/justifications', (e) => {
 
   return e.json(200, { items: items })
 })
+// Délai de dépôt d'un justificatif : 3 jours à partir du début de la séance
+onRecordCreateRequest((e) => {
+  if (e.hasSuperuserAuth()) {
+    e.next()
+    return
+  }
+  const shared = require(__hooks + '/shared.js')
+  const seance = $app.findRecordById('seances', e.record.getString('seance'))
+  const debutMs = shared.parsePbDateMs(seance.getString('debut'))
+  const maintenant = Date.now()
+  if (maintenant < debutMs) {
+    throw new BadRequestError('La séance n’a pas encore commencé.')
+  }
+  if (maintenant > debutMs + 3 * 24 * 60 * 60 * 1000) {
+    throw new BadRequestError('Délai dépassé : le justificatif doit être déposé dans les 3 jours.')
+  }
+  e.next()
+}, 'justifications')

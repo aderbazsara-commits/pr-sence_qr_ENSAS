@@ -120,6 +120,7 @@ export async function lancerInstanceJetable() {
       env: {
         ...process.env,
         PRESENCEQR_TOKEN_SECRET: 'jetable-test-secret-hmac-2026-ok',
+        PRESENCEQR_PHOTO_OBLIGATOIRE: 'false',
       },
       stdio: 'pipe',
     },

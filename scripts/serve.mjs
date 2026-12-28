@@ -3,6 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { demarrerProxyHttps } from './https-proxy.mjs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(__dirname, '..')
@@ -80,6 +81,10 @@ if (qrBaseUrl) {
 console.log('--- PrésenceQR / PocketBase ---')
 console.log(`Écoute serveur : ${host}:${port}`)
 console.log(`Accès PC local : http://localhost:${port}`)
+// HTTPS en plus du HTTP : permet la caméra en direct sur les autres PC
+const portHttps = process.env.PRESENCEQR_HTTPS_PORT || '8443'
+const ipPc = detecterIpLocale()?.ip
+if (ipPc) console.log(`Autres PC      : https://${ipPc}:${portHttps}`)
 if (qrBaseUrl) {
   const source = overrideQrBase
     ? 'configuré via PRESENCEQR_QR_BASE_URL (.env)'
@@ -87,7 +92,7 @@ if (qrBaseUrl) {
   console.log(`URL QR mobile  : ${qrBaseUrl} (${source})`)
 } else {
   console.warn(
-    'URL QR mobile  : aucune adresse IPv4 locale détectee (repli sur window.location.origin).',
+    'URL QR mobile  : aucune adresse IPv4 locale détectée (repli sur window.location.origin).',
   )
 }
 console.log('-------------------------------')
@@ -104,12 +109,20 @@ const args = [
   `--hooksDir=${path.join(ROOT, 'pb_hooks')}`,
   `--publicDir=${path.join(ROOT, 'pb_public')}`,
   '--indexFallback=true',
+  '--automigrate=false',
 ]
 
 const child = spawn(cmd, args, {
   cwd: ROOT,
   env: process.env,
   stdio: 'inherit',
+})
+
+demarrerProxyHttps({
+  dossier: path.join(ROOT, '.certs'),
+  ip: ipPc,
+  port: Number(portHttps),
+  portCible: Number(port),
 })
 
 child.on('exit', (code) => {

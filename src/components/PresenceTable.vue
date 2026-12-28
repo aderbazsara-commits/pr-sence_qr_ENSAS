@@ -8,6 +8,7 @@
           <th>Statut</th>
           <th>Heure serveur</th>
           <th>Mode</th>
+          <th>Photo</th>
           <th v-if="editable">Action</th>
         </tr>
       </thead>
@@ -39,6 +40,12 @@
           </td>
           <td class="cell-nowrap">{{ l.arrivee ? formatDateHeureSecondes(l.arrivee) : '—' }}</td>
           <td class="cell-nowrap">{{ libelleSaisie(l.saisie) }}</td>
+          <td>
+            <button v-if="l.photo" type="button" class="btn-secondary btn-sm" @click="voirPhoto(l)">
+              Voir
+            </button>
+            <span v-else class="text-muted">—</span>
+          </td>
           <td v-if="editable">
             <div v-if="l.statut === 'absent'" class="flex-wrap">
               <button
@@ -70,11 +77,22 @@
         </tr>
       </tbody>
     </table>
+
+    <div v-if="photoAffichee" class="dialog-backdrop" role="dialog" aria-modal="true">
+      <div class="card dialog-box">
+        <h3 style="margin-top: 0">{{ photoAffichee.nom }}</h3>
+        <img :src="photoAffichee.url" :alt="`Photo de ${photoAffichee.nom}`" class="photo-grande" />
+        <div class="flex-wrap" style="justify-content: flex-end">
+          <button type="button" class="btn-secondary" @click="photoAffichee = null">Fermer</button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { pb } from '@/lib/pb.js'
 import { formatDateHeureSecondes } from '@/lib/format.js'
 
 const props = defineProps({
@@ -88,7 +106,16 @@ const props = defineProps({
 
 defineEmits(['ajouter', 'retirer', 'autoriser-appareil'])
 
-const colspan = computed(() => 4 + (props.afficherGroupe ? 1 : 0) + (props.editable ? 1 : 0))
+const photoAffichee = ref(null)
+
+async function voirPhoto(l) {
+  // fichier protégé : jeton temporaire obligatoire
+  const token = await pb.files.getToken()
+  const record = { id: l.presenceId, collectionName: 'presences' }
+  photoAffichee.value = { nom: l.nom, url: pb.files.getURL(record, l.photo, { token }) }
+}
+
+const colspan = computed(() => 5 + (props.afficherGroupe ? 1 : 0) + (props.editable ? 1 : 0))
 
 function libelleSaisie(saisie) {
   if (saisie === 'qr') return 'QR code'
@@ -104,6 +131,13 @@ function libelleSaisie(saisie) {
   padding: 0.4rem 0.75rem;
   font-size: 0.86rem;
   white-space: nowrap;
+}
+
+.photo-grande {
+  display: block;
+  max-width: 100%;
+  max-height: 60vh;
+  margin: 0 auto 0.75rem;
 }
 
 .cell-nowrap {

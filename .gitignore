@@ -1,4 +1,5 @@
 node_modules
+.certs
 pb_data
 pb_data_backup
 bin/pb_data

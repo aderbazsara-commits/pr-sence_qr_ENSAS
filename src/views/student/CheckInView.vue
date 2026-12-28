@@ -110,12 +110,21 @@
             />
           </div>
 
+          <div v-if="!erreurJeton" :key="seanceId" class="form-group">
+            <label>Photo de votre visage (obligatoire)</label>
+            <CameraCapture face="user" @photo="(p) => (photo = p)" />
+            <p class="text-muted qr-mode-note">
+              La photo est visible seulement par vous, l’enseignant de la séance et l’administration,
+              pour vérifier la présence.
+            </p>
+          </div>
+
           <button
             v-if="!erreurJeton"
             type="button"
             class="btn-primary btn-full"
             style="font-size: 1.05rem"
-            :disabled="envoi"
+            :disabled="envoi || !photo"
             @click="confirmerPresence"
           >
             {{ envoi ? 'Enregistrement...' : 'Je confirme ma présence' }}
@@ -141,6 +150,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { pb } from '@/lib/pb.js'
 import { apiRequest } from '@/lib/api.js'
+import CameraCapture from '@/components/CameraCapture.vue'
 import { formatDateHeure, formatDateHeureSecondes, formatHeure } from '@/lib/format.js'
 import { normaliserCodeCourt } from '@/logic/shortcode.js'
 import { useAuthStore } from '@/stores/auth.js'
@@ -167,6 +177,24 @@ const envoi = ref(false)
 const erreur = ref('')
 const codeErreur = ref('')
 const resultat = ref(null)
+const photo = ref(null)
+const ticket = ref('')
+
+async function preparerPointage() {
+  ticket.value = ''
+  if (!seanceId.value || !jeton.value) return
+  try {
+    const data = await apiRequest('/api/presenceqr/pointer/preparer', {
+      method: 'POST',
+      body: { seanceId: seanceId.value, jeton: jeton.value },
+    })
+    ticket.value = data.ticket
+  } catch (err) {
+    erreur.value = err.message || 'QR code invalide.'
+    codeErreur.value = err.code || ''
+  }
+}
+
 
 const erreurAppareil = computed(() =>
   ['APPAREIL_ASSOCIE_AUTRE_COMPTE', 'APPAREIL_NON_RECONNU', 'APPAREIL_DEJA_UTILISE'].includes(
@@ -225,12 +253,16 @@ async function confirmerPresence() {
   }
   envoi.value = true
   try {
-    const body = { seanceId: seanceId.value }
-    if (jeton.value) {
-      body.jeton = jeton.value
+    const body = new FormData()
+    body.append('seanceId', seanceId.value)
+    if (ticket.value) {
+      body.append('ticket', ticket.value)
+    } else if (jeton.value) {
+      body.append('jeton', jeton.value)
     } else {
-      body.codeCourt = codeCourt.value || normaliserCodeCourt(codeSaisi.value)
+      body.append('codeCourt', codeCourt.value || normaliserCodeCourt(codeSaisi.value))
     }
+    if (photo.value) body.append('photo', photo.value, 'visage.jpg')
 
     resultat.value = await apiRequest('/api/presenceqr/pointer', {
       method: 'POST',
@@ -251,12 +283,17 @@ watch(
     erreur.value = ''
     codeErreur.value = ''
     if (newId !== oldId) {
+      photo.value = null
       chargerSeance()
     }
+    preparerPointage()
   },
 )
 
-onMounted(chargerSeance)
+onMounted(() => {
+  chargerSeance()
+  preparerPointage()
+})
 </script>
 
 <style scoped>
