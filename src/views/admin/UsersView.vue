@@ -15,7 +15,7 @@
         motDePasseTemp.valeur
       }}</code>
       <div style="margin-top: 0.35rem; font-size: 0.9rem">
-        Ce mot de passe ne sera affiché qu’une seule fois. L’utilisateur devra le modifier dès sa
+        Ce mot de passe ne sera affiché qu’une seule fois. L’utilisateur devra le modifier a partir de  sa
         prochaine connexion.
       </div>
     </div>
