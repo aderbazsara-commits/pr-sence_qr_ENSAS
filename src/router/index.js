@@ -38,7 +38,7 @@ const routes = [
     component: () => import('@/views/student/HistoryView.vue'),
     meta: { roles: ['etudiant'] },
   },
-  // Enseignant
+ 
   {
     path: '/enseignant/seances',
     name: 'teacher-sessions',
