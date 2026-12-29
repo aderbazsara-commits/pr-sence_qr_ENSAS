@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import { pb } from '@/lib/pb.js'
 import { apiRequest } from '@/lib/api.js'
 import { useToastStore } from './toast.js'
-
 export const useNotificationsStore = defineStore('notifications', () => {
   const items = ref([])
   let unsubscribeFn = null
