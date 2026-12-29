@@ -1,5 +1,5 @@
 
-
+import fs from 'node:fs'
 import PocketBase from 'pocketbase'
 import { emailEtudiant, separerNom } from './data/departement-informatique.mjs'
 
