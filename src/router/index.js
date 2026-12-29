@@ -19,7 +19,7 @@ const routes = [
     name: 'profile',
     component: () => import('@/views/ProfileView.vue'),
   },
-  // Pointage étudiant (QR + code court)
+
   {
     path: '/p/:id',
     name: 'checkin',
