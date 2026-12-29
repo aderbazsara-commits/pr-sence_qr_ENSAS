@@ -1,6 +1,6 @@
 <template>
   <section class="checkin-wrap">
-    <!-- Cas 1 : Saisie manuelle d'un code court (/etudiant/code) -->
+  
     <div v-if="!seanceId" class="card checkin-card">
       <h1 style="margin-top: 0">Pointage par code court</h1>
       <p class="text-muted">
