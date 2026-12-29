@@ -14,7 +14,7 @@ const pb = new PocketBase(env.PB_URL || 'http://127.0.0.1:8090')
 pb.autoCancellation(false)
 await pb.collection('_superusers').authWithPassword(env.PB_SUPERUSER_EMAIL, env.PB_SUPERUSER_PASSWORD)
 
-// La limite de 10 caractères est abaissée le temps du script, puis remise
+
 async function limiteMotDePasse(min) {
   const col = await pb.collections.getOne('users')
   const champ = col.fields.find((f) => f.name === 'password')
