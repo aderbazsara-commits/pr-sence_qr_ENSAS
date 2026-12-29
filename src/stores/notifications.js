@@ -21,7 +21,7 @@ export const useNotificationsStore = defineStore('notifications', () => {
       })
       items.value = res.items
     } catch {
-      // ignorer si non autorisé
+     
     }
   }
 
