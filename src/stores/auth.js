@@ -98,7 +98,7 @@ export const useAuthStore = defineStore('auth', () => {
       password,
       passwordConfirm,
     })
-    // Rafraîchir le token et l'enregistrement (car le changement de mot de passe réinitialise le tokenKey)
+    
     await pb.collection('users').authWithPassword(updated.email, password)
     user.value = pb.authStore.record
     return user.value
