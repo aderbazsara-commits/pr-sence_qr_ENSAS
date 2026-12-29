@@ -10,6 +10,8 @@
 > **Cliquez sur l’aperçu animé ou sur le bouton vert ci-dessus pour télécharger la vidéo complète (`VIDEO_PRESENCE_QR.mp4`, 1080p, audio inclus).**
 
 ## Rôle du projet
+<img width="1436" height="704" alt="image" src="https://github.com/user-attachments/assets/17db24af-7048-4177-ab30-224931b1ef80" />
+
 Application web locale pour faire l’appel par **QR code** sur le réseau de l’école, sans Internet (Vue.js 3 + Vite + PocketBase).
 
 - **Étudiant** : pointe sa présence (QR code ou code court) avec une photo, consulte son suivi **`ABI / ABJ`** sur l’accueil et dans son historique, et dépose des justificatifs d’absence **dans les 3 jours** à partir du début de la séance.
