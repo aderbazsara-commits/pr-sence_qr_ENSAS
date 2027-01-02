@@ -140,7 +140,7 @@
           />
         </div>
         <div class="form-group">
-          <label for="justif-pdf">Document justificatif (PDF, 2 Mo maximum)</label>
+          <label for="justif-pdf">Document justificatif (format: PDF, 2 Mo maximum)</label>
           <input
             id="justif-pdf"
             type="file"
