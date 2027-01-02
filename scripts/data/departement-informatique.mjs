@@ -11,10 +11,9 @@ export function emailAcademique(prenom, nom) {
   return `${p[0]}.${n}@uca.ac.ma`
 }
 
-// Étudiants : même format que les enseignants (initiale du prénom + "." + nom). Domaine modifiable ici.
 export const DOMAINE_ETUDIANT = 'uca.ac.ma'
 
-// `pris` = ensemble des adresses déjà utilisées (mis à jour). En cas d'homonymie : a.alaoui, a.alaoui2, a.alaoui3...
+
 export function emailEtudiant(prenom, nom, pris) {
   const p = sansAccents(prenom).toLowerCase().replace(/[^a-z]/g, '')
   const n = sansAccents(nom).toLowerCase().replace(/[^a-z]/g, '')
@@ -25,12 +24,12 @@ export function emailEtudiant(prenom, nom, pris) {
   return email
 }
 
-// Retire un éventuel suffixe « (démo 12) » d'un nom
+
 export function nettoyerNom(nom) {
   return nom.replace(/\s*\((?:d[ée]mo)[^)]*\)\s*/gi, ' ').replace(/\s+/g, ' ').trim()
 }
 
-// "Fatima Zahra EL FASSI" -> { prenom: "Fatima Zahra", nom: "EL FASSI" } ; "Salma Alaoui" -> { prenom: "Salma", nom: "Alaoui" }
+
 export function separerNom(complet) {
   const t = nettoyerNom(complet).split(' ')
   const i = t.findIndex((x) => x.length > 1 && x === x.toUpperCase())
@@ -38,7 +37,7 @@ export function separerNom(complet) {
   return { prenom: t[0], nom: t.slice(1).join(' ') || t[0] }
 }
 
-// clé courte -> { nom, prenom, specialite, role }
+
 export const ENSEIGNANTS = {
   lakhel: { nom: 'LAKHEL', prenom: 'El Hassan', specialite: 'Analyse et Probabilités' },
   elboustani: { nom: 'EL BOUSTANI', prenom: 'Abdelhakim', specialite: 'Informatique' },
@@ -295,7 +294,7 @@ export function groupesDeFiliere(f) {
   }))
 }
 
-// Liste à plat des modules d'une filière : { code, intitule, semestre, annee, option, cleProf, groupesNoms, ancienCode }
+
 export function modulesDeFiliere(f) {
   const out = []
   const grps = groupesDeFiliere(f)
