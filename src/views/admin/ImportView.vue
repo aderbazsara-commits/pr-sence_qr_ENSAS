@@ -25,12 +25,12 @@
       </div>
 
       <div class="form-group">
-        <label for="csv-file">Charger un fichier CSV</label>
+        <label for="csv-file">Charger un fichier CSV.</label>
         <input id="csv-file" type="file" accept=".csv,text/csv" @change="lireFichier" />
       </div>
 
       <div class="form-group">
-        <label for="csv-text">Contenu CSV</label>
+        <label for="csv-text">Contenu CSV :</label>
         <textarea
           id="csv-text"
           v-model="contenuCsv"
