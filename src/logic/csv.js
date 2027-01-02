@@ -76,9 +76,6 @@ export function validerLigneCsv(ligne) {
   }
 }
 
-/**
- * Analyse un texte CSV complet avec en-tête (nom;email;groupe;role ou virgule).
- */
 export function analyserCsvUtilisateurs(contenuCsv) {
   if (typeof contenuCsv !== 'string' || !contenuCsv.trim()) {
     return {
